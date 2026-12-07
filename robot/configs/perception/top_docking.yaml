@@ -1,0 +1,23 @@
+yolo:
+  model: ../../models/weights/yoloe-26l-seg.pt
+  text_encoder: ../../models/weights/mobileclip2_b.ts
+  device: cpu
+  image_size: 1280
+  classes: [yellow banana, box]
+  text_prompts:
+    yellow banana: yellow plastic banana
+    box: green open box
+detection:
+  conf_threshold: 0.50
+  class_conf_thresholds:
+    box: 0.35
+  iou_threshold: 0.45
+  require_complete_labels: [box]
+destination_region:
+  label: box
+  roi_normalized_xyxy: [0.31, 0.49, 0.63, 0.70]
+  minimum_mask_fraction_inside: 0.98
+  restrict_to_roi: true
+  local_search:
+    padding_pixels: 24
+    upsample_factor: 1

@@ -1,0 +1,109 @@
+{
+  "source_repository": "https://github.com/Yang-Ci/reBot-DevArm",
+  "source_commit": "f33fa5feb56ef16ee292ff6db28d9aff9e1d8d0c",
+  "source_directory": "hardware/reBot_B601_DM/3D_Printed_Parts/Soft_Gripper",
+  "license": "CERN-OHL-W-2.0",
+  "cadquery_version": "2.5.2",
+  "source_sha256": {
+    "Soft_Gripper_Finger.step": "007f79d8b666973f831d02dce1e2ff127290681b24b350fc6428c83ff69cc33f",
+    "Soft_Gripper_Mount.step": "ae4d101d26aece0dc0730f84f89cde908a1653fc7b66baa28ea55f436121af99"
+  },
+  "finger_to_mount": {
+    "rotation_axis": [
+      1,
+      0,
+      0
+    ],
+    "rotation_deg": 180,
+    "translation_mm": [
+      -94.209253443794,
+      141.1257606384,
+      0.0
+    ]
+  },
+  "mount_to_left": {
+    "rotation_axis": [
+      1,
+      0,
+      -1
+    ],
+    "rotation_deg": 180,
+    "translation_mm": [
+      -0.006966,
+      7.870356,
+      19.626618
+    ]
+  },
+  "left_to_right": {
+    "rotation_axis": [
+      0,
+      0,
+      1
+    ],
+    "rotation_deg": 180
+  },
+  "mesh_units": "m",
+  "nominal_undeformed_tip_gap_m": 0.003718999929988005,
+  "meshes": {
+    "soft_gripper_left_mount.STL": {
+      "sha256": "5fc33f067dbf99d443c8311b90176873955d90edc53d4d2695224c6f49df8c83",
+      "bounds_m": [
+        [
+          -0.016756966100000006,
+          -0.019171331926388254,
+          0.005126617899999992
+        ],
+        [
+          0.01674303410000001,
+          0.022870356000000012,
+          0.034126618000000004
+        ]
+      ]
+    },
+    "soft_gripper_left_finger.STL": {
+      "sha256": "0daa3ce242988ff63a76426b51025fada93b2b16e6fac0935e437eec36182431",
+      "bounds_m": [
+        [
+          -0.014256966100000025,
+          -0.07051892283950005,
+          0.0018594999649940026
+        ],
+        [
+          0.014243034100001613,
+          0.016970356100000004,
+          0.03186381588471581
+        ]
+      ]
+    },
+    "soft_gripper_right_mount.STL": {
+      "sha256": "bbd03015432bf56017eebd71d593e66f5a65f3d4b389dac96874900729d10b33",
+      "bounds_m": [
+        [
+          -0.01674303410000001,
+          -0.022870356000000012,
+          0.005126617899999992
+        ],
+        [
+          0.016756966100000006,
+          0.019171331926388254,
+          0.034126618000000004
+        ]
+      ]
+    },
+    "soft_gripper_right_finger.STL": {
+      "sha256": "1f6436e2844c52ef31e746cdab793d9804c6d790737804bd2e42f6f8874917bd",
+      "bounds_m": [
+        [
+          -0.014243034100001615,
+          -0.0169703561,
+          0.0018594999649940026
+        ],
+        [
+          0.014256966100000023,
+          0.07051892283950005,
+          0.03186381588471581
+        ]
+      ]
+    }
+  }
+}

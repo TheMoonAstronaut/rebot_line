@@ -1,0 +1,18 @@
+# Base installation bottom is 51 mm above a nominal horizontal table.
+# A fitted local table plane still participates in scene clearance.
+safety:
+  workspace:
+    min:
+    - 0.1
+    - -0.3
+    - -0.03
+    max:
+    - 0.5
+    - 0.3
+    - 0.55
+  table_z: -0.051
+  table_clearance: 0.02
+  max_joint_vel: 1.2
+  joint_margin: 0.02
+  watchdog_s: 5.0
+  keep_out: []

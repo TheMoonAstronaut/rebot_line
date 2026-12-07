@@ -1,0 +1,16 @@
+{
+  "mode": "live",
+  "motor_id": 7,
+  "requested_opening_m": 0.06325,
+  "expected_grasp": "contact",
+  "initial_gripper_position_rad": 1.5723687410354614,
+  "max_arm_zero_error_rad": 0.020836591720581055,
+  "status": "gripper_check_failed",
+  "grasp_feedback": "empty_grasp",
+  "cause": "no_contact_before_closed_position",
+  "confirmed_open_angle_rad": 3.4589877090474563,
+  "final_gripper_position_rad": -0.05771690783431903,
+  "final_gripper_torque_nm": -0.01004043640802621,
+  "peak_gripper_temperature_c": 30.0,
+  "gripper_reset_confirmed": true
+}

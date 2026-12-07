@@ -1,0 +1,11 @@
+model: Gemini 305
+serial: CV2TC5100053
+# Verified USB2.1 profile; fail instead of silently substituting another grid.
+width: 848
+height: 530
+fps: 10
+color_format: YUYV
+warmup_frames: 15
+timeout_ms: 3000
+max_color_depth_skew_s: 0.02
+optical_frame: top_camera_color_optical_frame

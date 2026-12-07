@@ -8,6 +8,7 @@
 #include "AxisLimits.h"
 #include "AxisJogProfile.h"
 #include "AxisHoming.h"
+#include "AxisPositionMove.h"
 
 using namespace pulse_trial;
 using AxisFault = axis_control::Fault;
@@ -25,18 +26,21 @@ MotionTelemetry motion;
 StepPulseTimer timer{STEP_PIN, LIMIT_NEG_PIN, LIMIT_POS_PIN};
 AxisLimits limits;
 AxisHoming home;
+AxisPositionMove positionMove;
 usb_jog::LineReader reader;
 AxisFault fault = AxisFault::None;
 bool linked = false, timerReady = false, appliedReverse = false;
 bool enabled = false, haveSequence = false;
 uint8_t rawMask = 0, stableMask = 0, inputRaw = 7;
 uint32_t lastKeysAt = 0, changedAt = 0, lastSequence = 0, lastReport = 0, lastTotal = 0;
+uint32_t keyTimeoutCount = 0, keyTimeoutGapMs = 0, keyTimeoutSequence = 0;
 uint32_t ackAt = 0, homeHoldAt = 0;
 bool ackTiming = false, ackUsed = false, homeTiming = false, homePending = false;
 int64_t originOffset = 0;
 uint8_t seenEnds = 0, acknowledgedEnd = 0;
 uint32_t originSeen = 0, zeroSequence = 0, originLowAt = 0, originHighAt = 0;
 bool originPending = false, originLowTiming = false, originHighTiming = false, manualReference = false;
+bool automaticReferenceFrozen = false;
 int64_t pendingOrigin = 0;
 
 void ARDUINO_ISR_ATTR onOriginFalling() { timer.captureOriginFromISR(millis()); }
@@ -56,9 +60,16 @@ void stopOutputs(uint32_t now) {
   enabled = false;
 }
 void lock(uint32_t now, bool linkLost = false) {
+  positionMove.cancel();
   stopOutputs(now);
   home.cancel();
-  if (linkLost) { manualReference = manualReference || home.homed(); home.invalidate(); }
+  if (linkLost) {
+    ++keyTimeoutCount;
+    keyTimeoutGapMs = now - lastKeysAt;
+    keyTimeoutSequence = lastSequence;
+    manualReference = manualReference || home.homed();
+    home.invalidate();
+  }
   homePending = homeTiming = false;
   ackTiming = ackUsed = false;
   if (trial.state() != State::Fault) trial.reset(now);
@@ -66,6 +77,7 @@ void lock(uint32_t now, bool linkLost = false) {
   rawMask = stableMask = 0;
 }
 void failAxis(AxisFault why, uint32_t now) {
+  positionMove.cancel();
   if (fault == AxisFault::None || why == AxisFault::Timer ||
       (why == AxisFault::BothLimits && fault != AxisFault::Timer) ||
       ((why == AxisFault::NegativeEnd || why == AxisFault::PositiveEnd) &&
@@ -120,6 +132,13 @@ bool startHome(uint32_t now) {
 }
 
 void updateOrigin(const StepPulseTimer::Status& output, uint32_t now) {
+  if (automaticReferenceFrozen) {
+    // Crossing the switch during a move must not change its coordinate system.
+    originSeen = output.originSequence;
+    originPending = originLowTiming = false;
+    if (inputRaw & 2) timer.armOrigin(HOME_PIN);
+    return;
+  }
   if (fault != AxisFault::None || home.active()) originPending = false;
   if (output.originSequence != originSeen) {
     originSeen = output.originSequence;
@@ -153,6 +172,35 @@ void receive(std::string_view line) {
     return;
   }
   if (line == R"({"cmd":"STOP"})") { lock(now); haveSequence = false; return; }
+  if (line == R"({"cmd":"LINK_DIAG"})") {
+    usb_jog::send("{\"type\":\"LINK_DIAG\",\"timeouts\":%lu,\"gap_ms\":%lu,\"seq\":%lu}\n",
+                 static_cast<unsigned long>(keyTimeoutCount), static_cast<unsigned long>(keyTimeoutGapMs),
+                 static_cast<unsigned long>(keyTimeoutSequence));
+    return;
+  }
+  if (line == R"({"cmd":"CAPS"})") {
+    usb_jog::send("{\"type\":\"CAPS\",\"position_move\":1,\"max_hz\":%lu,\"max_pulses\":%lu}\n",
+                 static_cast<unsigned long>(AxisPositionMove::MAX_HZ), static_cast<unsigned long>(AxisPositionMove::MAX_PULSES));
+    return;
+  }
+  unsigned long moveId=0, moveZero=0, moveHz=0, moveBudget=0;
+  long long moveTarget=0;
+  int moveUsed=0;
+  if (sscanf(line.data(), R"({"cmd":"MOVE","id":%lu,"zero":%lu,"target":%lld,"hz":%lu,"budget":%lu}%n)",
+             &moveId,&moveZero,&moveTarget,&moveHz,&moveBudget,&moveUsed)==5 &&
+      static_cast<size_t>(moveUsed)==line.size()) {
+    const auto output=timer.status();
+    const bool ready=moveId<=UINT32_MAX && moveZero<=UINT32_MAX && moveHz<=AxisPositionMove::MAX_HZ &&
+        moveBudget<=AxisPositionMove::MAX_PULSES && linked && timerReady && fault==AxisFault::None && released() &&
+        trial.state()==State::Ready && !home.active() && !homePending &&
+        (home.homed() || manualReference) && moveZero==zeroSequence && !originPending &&
+        !output.high && !output.fault && endMask(readInputs())==0 && !limits.activeMask() && !limits.recovery();
+    const bool accepted=ready && positionMove.start(uint32_t(moveId),output.position-originOffset,
+                                                    moveTarget,uint32_t(moveHz),uint32_t(moveBudget),now);
+    if (accepted) automaticReferenceFrozen=true;
+    usb_jog::send("{\"type\":\"MOVE\",\"id\":%lu,\"ok\":%u}\n",moveId,unsigned(accepted));
+    return;
+  }
   if (line == R"({"cmd":"RESET_LIMITS"})") {
     usb_jog::send("{\"type\":\"RESET_LIMITS\",\"ok\":%u}\n", unsigned(resetFault(now, false)));
     return;
@@ -175,6 +223,8 @@ void receive(std::string_view line) {
     linked = true;
   }
   lastKeysAt = now;
+  if (positionMove.active() && mask) { lock(now); return; }
+  if (!positionMove.active() && (mask & 3)) automaticReferenceFrozen=false;
   if (mask != rawMask) {
     if (home.active() && mask) {
       stopOutputs(now);
@@ -275,7 +325,14 @@ void loop() {
   bool desiredReverse = trial.reverse(), wantEnable = false;
   int inputGuard = -1;
   bool guardLevel = false;
-  if (home.active() && fault == AxisFault::None) {
+  if (positionMove.active()) {
+    positionMove.tick(output.position-originOffset,output.high,tickAt);
+    if (positionMove.state()==AxisPositionMove::State::Aborted) { lock(tickAt); }
+    desiredReverse=positionMove.reverse();
+    hz=positionMove.hz(output.position-originOffset,tickAt);
+    pulseBudget=positionMove.remaining(output.position-originOffset);
+    wantEnable=linked && fault==AxisFault::None && trial.enabled();
+  } else if (home.active() && fault == AxisFault::None) {
     limits.pause(tickAt);
     const bool completed = home.tick(tickAt, output.total, !(inputRaw & 2),
                                      output.inputHit, output.high, ends | output.limitHits | limits.activeMask());
@@ -329,19 +386,20 @@ void loop() {
 
   if (tickAt - lastReport >= usb_jog::REPORT_INTERVAL_MS) {
     lastReport = tickAt;
-    const auto state = home.active() ? (appliedReverse ? State::Reverse : State::Forward) : trial.state();
+    const auto state = (home.active() || positionMove.active()) ? (appliedReverse ? State::Reverse : State::Forward) : trial.state();
     const auto homeState = homePending ? axis_control::Home::Release : home.state();
     const bool zeroed = home.homed() || manualReference;
     const int64_t position = output.position - (zeroed ? originOffset : 0);
     usb_jog::send("{\"type\":\"AXIS\",\"state\":%u,\"rev\":%u,\"linked\":%u,\"hz\":%lu,"
                   "\"target\":%lu,\"fwd\":%llu,\"back\":%llu,\"total\":%lu,\"raw\":%u,"
-                  "\"recovery\":%u,\"homed\":%u,\"home\":%u,\"fault\":%u,\"zeroed\":%u,\"zero\":%lu,\"pos\":%lld}\n",
+                  "\"recovery\":%u,\"homed\":%u,\"home\":%u,\"fault\":%u,\"zeroed\":%u,\"zero\":%lu,\"pos\":%lld,\"move_id\":%lu,\"move_state\":%u}\n",
                   unsigned(state), unsigned(appliedReverse), unsigned(linked),
                   static_cast<unsigned long>(motion.pulseHz()), static_cast<unsigned long>(hz),
                   static_cast<unsigned long long>(motion.forwardPulses()),
                   static_cast<unsigned long long>(motion.reversePulses()), static_cast<unsigned long>(output.total),
                   unsigned(inputRaw), unsigned(limits.recovery()), unsigned(home.homed()), unsigned(homeState),
-                  unsigned(fault), unsigned(zeroed), static_cast<unsigned long>(zeroSequence), static_cast<long long>(position));
+                  unsigned(fault), unsigned(zeroed), static_cast<unsigned long>(zeroSequence), static_cast<long long>(position),
+                  static_cast<unsigned long>(positionMove.id()), unsigned(positionMove.state()));
   }
   delay(1);
 }

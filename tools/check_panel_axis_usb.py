@@ -15,21 +15,51 @@ import time
 import tty
 
 
+# One panel heartbeat interval, well below the C3 link watchdog.
+SERIAL_WRITE_TIMEOUT_S = 0.020
+
+
 class UsbSerial:
     def __init__(self, fd, port):
         self.fd = fd
         self.port = port
         self.buffer = bytearray()
+        self._partial_frame = False
 
     def send(self, message):
         data = json.dumps(message, separators=(",", ":")).encode() + b"\n"
-        if os.write(self.fd, data) != len(data):
-            raise RuntimeError(f"{self.port}: incomplete write")
+        if self._partial_frame:
+            # Invalidate the unfinished frame before sending the next one, often STOP.
+            data = b"!\n" + data
+        deadline = time.monotonic() + SERIAL_WRITE_TIMEOUT_S
+        command = message.get("cmd", "frame")
+        try:
+            while data and time.monotonic() < deadline:
+                try:
+                    written = os.write(self.fd, data)
+                except BlockingIOError:
+                    written = 0
+                if written:
+                    data = data[written:]
+                    self._partial_frame = bool(data)
+                    continue
+                remaining = deadline - time.monotonic()
+                if remaining <= 0 or not select.select([], [self.fd], [], remaining)[1]:
+                    break
+        except OSError as error:
+            raise OSError(error.errno, f"{self.port}: USB write {command}: {error.strerror}") from error
+        if data:
+            raise TimeoutError(f"{self.port}: USB write {command} timed out")
 
     def read(self):
-        chunk = os.read(self.fd, 512)
+        try:
+            chunk = os.read(self.fd, 512)
+        except BlockingIOError:
+            return
+        except OSError as error:
+            raise OSError(error.errno, f"{self.port}: USB read: {error.strerror}") from error
         if not chunk:
-            raise RuntimeError(f"{self.port}: USB disconnected")
+            raise RuntimeError(f"{self.port}: USB read: device disconnected")
         self.buffer += chunk
         if len(self.buffer) > 4096:
             raise RuntimeError(f"{self.port}: serial frame too long")
@@ -62,13 +92,14 @@ def open_serial(port):
     try:
         original = termios.tcgetattr(fd)
         try:
-            tty.setraw(fd)
+            # A stalled USB transmitter can block a TCSAFLUSH change indefinitely.
+            tty.setraw(fd, termios.TCSANOW)
             settings = termios.tcgetattr(fd)
             settings[2] = (settings[2] | termios.CLOCAL) & ~termios.HUPCL
             settings[4] = settings[5] = termios.B115200
             termios.tcsetattr(fd, termios.TCSANOW, settings)
             fcntl.ioctl(fd, termios.TIOCMBIS, struct.pack("I", termios.TIOCM_DTR))
-            termios.tcflush(fd, termios.TCIFLUSH)
+            termios.tcflush(fd, termios.TCIOFLUSH)
             yield UsbSerial(fd, port)
         finally:
             original[2] &= ~termios.HUPCL

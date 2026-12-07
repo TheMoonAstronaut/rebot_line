@@ -1,0 +1,26 @@
+version: 1
+commissioned: false
+# Fill only after the fixed zero board and successful physical grasp/place trials.
+axis_id: null
+registration_id: null
+frame_id: line_x
+mm_per_pulse: 0.01171875  # 37.5 / 3200, STEP estimate; verify direction/scale on site.
+axis_sign: 1
+soft_limits_mm: null
+max_move_mm: null  # Optional extra host cap in mm. Rail, transport and C3 limits still apply.
+max_speed_mm_s: 10.0
+observation_max_age_s: 2.0
+axis_max_age_s: 0.5
+max_capture_skew_s: 0.2
+settle_s: 0.25
+move_timeout_s: 180.0
+arm_guard_max_age_s: 1.0
+labels:
+  pick: yellow banana
+  place: box
+confidence_thresholds:
+  yellow banana: 0.5
+  box: 0.35
+references:
+  pick: null
+  place: null

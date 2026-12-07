@@ -1,0 +1,68 @@
+{
+  "original_path": "/home/seeed/下载/ReBot_Arm_RS_soft_gripper.urdf",
+  "sha256": "e334abdcfd8d4d0c36554b4fa7e341630a1d3ce0d0b534ee23d7f0ab963d7f55",
+  "scope": "Only finger visual/collision shapes are imported. Original calibrated inertias, all joint mappings/limits, wrist TCP and camera relationship are preserved.",
+  "asset_directory": "/home/seeed/下载/source",
+  "assets_verified_sha256": {
+    "soft_gripper_left_mount.STL": {
+      "sha256": "5fc33f067dbf99d443c8311b90176873955d90edc53d4d2695224c6f49df8c83",
+      "bounds_m": [
+        [
+          -0.016756966100000006,
+          -0.019171331926388254,
+          0.005126617899999992
+        ],
+        [
+          0.01674303410000001,
+          0.022870356000000012,
+          0.034126618000000004
+        ]
+      ]
+    },
+    "soft_gripper_left_finger.STL": {
+      "sha256": "0daa3ce242988ff63a76426b51025fada93b2b16e6fac0935e437eec36182431",
+      "bounds_m": [
+        [
+          -0.014256966100000025,
+          -0.07051892283950005,
+          0.0018594999649940026
+        ],
+        [
+          0.014243034100001613,
+          0.016970356100000004,
+          0.03186381588471581
+        ]
+      ]
+    },
+    "soft_gripper_right_mount.STL": {
+      "sha256": "bbd03015432bf56017eebd71d593e66f5a65f3d4b389dac96874900729d10b33",
+      "bounds_m": [
+        [
+          -0.01674303410000001,
+          -0.022870356000000012,
+          0.005126617899999992
+        ],
+        [
+          0.016756966100000006,
+          0.019171331926388254,
+          0.034126618000000004
+        ]
+      ]
+    },
+    "soft_gripper_right_finger.STL": {
+      "sha256": "1f6436e2844c52ef31e746cdab793d9804c6d790737804bd2e42f6f8874917bd",
+      "bounds_m": [
+        [
+          -0.014243034100001615,
+          -0.0169703561,
+          0.0018594999649940026
+        ],
+        [
+          0.014256966100000023,
+          0.07051892283950005,
+          0.03186381588471581
+        ]
+      ]
+    }
+  }
+}

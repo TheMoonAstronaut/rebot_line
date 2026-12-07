@@ -1,0 +1,34 @@
+yolo:
+  model: ../../models/weights/yoloe-26l-seg.pt
+  text_encoder: ../../models/weights/mobileclip2_b.ts
+  device: cpu
+  classes:
+    - water bottle
+    - white sheet of paper
+    - person
+  text_prompts:
+    water bottle: bottle
+    white sheet of paper: white rectangular paper sheet
+
+detection:
+  conf_threshold: 0.50
+  iou_threshold: 0.45
+
+# User confirmed tabletop W in layout-question.jpg on 2026-11-27.
+# This fixed-camera ROI distinguishes the tabletop sheet from the upright sheet.
+# Moving the camera or moving the destination outside this ROI needs re-selection.
+destination_region:
+  label: white sheet of paper
+  roi_normalized_xyxy: [0.38, 0.32, 0.61, 0.50]
+  minimum_mask_fraction_inside: 0.90
+  # Only when the full-image pass has no destination inside the selected ROI.
+  # Reuse its detector/thresholds and reject masks clipped by the crop boundary.
+  local_search:
+    padding_pixels: 32
+    upsample_factor: 2
+
+localization:
+  min_depth_m: 0.30
+  max_depth_m: 3.0
+  min_depth_pixels: 30
+  max_pose_skew_s: 0.05

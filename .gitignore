@@ -1,10 +1,20 @@
 # Local builds, test executables, snapshots and USB session logs
 **/.build/
 /work/
+/Log/
+/output/
 __pycache__/
 *.py[cod]
 .venv/
 venv/
+/robot/models/weights/
+/robot/src/*.egg-info/
+/sdk/reBotArm_control_py/
+# Upstream LeRobot Git LFS test data stays in its own checkout.
+/sdk/lerobot/tests/artifacts/cameras/*.png
+/sdk/lerobot/tests/artifacts/cameras/*.bag
+/sdk/lerobot/tests/artifacts/**/*.safetensors
+/sdk/lerobot/tests/artifacts/encoded_videos/*.mp4
 
 # Local configuration and credentials
 .env

@@ -1,0 +1,11 @@
+# Full-resolution scene viewing; camera automatic controls are left unchanged.
+model: Gemini 305
+serial: CV2TC5100053
+width: 1280
+height: 800
+fps: 5
+color_format: YUYV
+warmup_frames: 20
+timeout_ms: 3000
+max_color_depth_skew_s: 0.02
+optical_frame: top_camera_color_optical_frame

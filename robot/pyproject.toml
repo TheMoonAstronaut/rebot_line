@@ -1,0 +1,26 @@
+[build-system]
+requires = ["setuptools>=64"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "rebot-line-robot"
+version = "0.1.0"
+description = "Perception and robot skills for reBot Line"
+requires-python = ">=3.10"
+dependencies = ["numpy", "opencv-python", "PyYAML>=6", "ultralytics==8.4.210"]
+
+[project.optional-dependencies]
+realsense = ["pyrealsense2"]
+orbbec = ["pyorbbecsdk2==2.1.3"]
+kinematics = ["pin>=3.9"]
+can = ["motorbridge>=0.4.9"]
+mcp = ["mcp>=1.26,<2"]
+
+[project.scripts]
+rebot-line-detect = "rebot_line_robot.perception.detect_image:main"
+rebot-line-observe = "rebot_line_robot.perception.observe:main"
+rebot-line-mcp = "rebot_line_robot.mcp_server:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+namespaces = false

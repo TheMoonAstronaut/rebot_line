@@ -1,0 +1,8 @@
+model: D405
+serial: null  # Select automatically only if exactly one D405 is connected.
+width: 848
+height: 480
+fps: 15
+warmup_frames: 15
+optical_frame: camera_color_optical_frame
+wrist_urdf: ../../../sdk/model_assets/cameras/d405/d405.urdf

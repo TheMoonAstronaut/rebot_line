@@ -1,0 +1,4 @@
+model: soft
+label: 柔性夹爪
+assembly_urdf: ../../../sdk/model_assets/grippers/soft/soft.urdf
+max_opening_mm: 90.0

@@ -1,0 +1,9 @@
+# Original reBot 102 mapping lives in the migrated SDK, not duplicated here.
+version: 1
+python: /home/seeed/miniforge3/envs/lerobot/bin/python
+reader: ../../../sdk/lerobot/rebot_line/leader_reader.py
+max_age_s: 0.15
+fps: 20
+follower_motor_family: rs
+# RS_PROFILE public gripper [-270,0] degrees, raw motor direction -1.
+follower_gripper_limits_rad: [0.0, 4.71238898038469]

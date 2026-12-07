@@ -1,0 +1,21 @@
+schema_version: 1
+name: soft_banana_inside_box
+target: yellow banana
+arm: ../arm_rs_soft.yaml
+camera: ../cameras/d405.yaml
+workspace: ../workspaces/table51.yaml
+skill: ../skills/wrist_soft_banana_inside_box.yaml
+gripper: ../grippers/soft.yaml
+calibration:
+  contact_reference:
+    status: estimated_unverified
+    source: Historical trial reference along original TCP +X; effective contact plane needs measurement.
+  camera_mount:
+    status: remounted_geometry_unverified
+    source: User confirmed reprinting, reassembly and fastening on 2026-12-04; the nominal SDK transform still needs independent geometric verification.
+  target_offset:
+    status: verified_in_single_grasp_and_place
+    source: Fixed-slide live retest on 2026-12-04 used 13 mm wrist optical +X, 10 mm optical +Y, and 10 mm insertion. The top camera confirmed placement in the green box.
+  table_installation:
+    status: measured_height_orientation_unverified
+    source: Base plate top measured 61 mm above table; subtract model plate thickness 10 mm; relative tilt not verified.

@@ -1,0 +1,42 @@
+{
+  "purpose": "immutable baseline experience at skill creation; new candidates use new files",
+  "entries": [
+    {
+      "source": "work/cola-drag-teach.OPLJAT67/grasp-reference.json",
+      "snapshot": "grasp-reference.json",
+      "sha256": "b2681273e9cd35b664374732dd1abaa515f5d08154685be4720fbc9fb0ebb66f",
+      "bytes": 2955
+    },
+    {
+      "source": "robot/configs/grasp_templates/upright_can_upper_side.yaml",
+      "snapshot": "grasp-template.yaml",
+      "sha256": "369a537fcae18a16096cf235876e4379ec3809284f23bb636a83763bd3a7d152",
+      "bytes": 757
+    },
+    {
+      "source": "work/cola-drag-teach.OPLJAT67/keyframes/frame-002232.jpg",
+      "snapshot": "demonstration-grasp.jpg",
+      "sha256": "50c69c482709121b2d3a2c040496fff06be89a6978d159c4f64c762141b8e8fe",
+      "bytes": 110165
+    },
+    {
+      "source": "work/cola-drag-teach.OPLJAT67/keyframes/frame-002232.npz",
+      "snapshot": "demonstration-grasp-rgbd.npz",
+      "sha256": "ae47436636c3ca6fdb3e91254affa327a888413220296105353bbf96ef0422c6",
+      "bytes": 963759
+    },
+    {
+      "source": "work/water-transition-live.f5tyk0sn/result.json",
+      "snapshot": "water-transition-validation.json",
+      "sha256": "7ae6f0f716c36310b848e60d3d56967567c78752440e113e4ae154da3d9e58f1",
+      "bytes": 6232
+    }
+  ],
+  "raw_recordings_kept_at_original_paths": {
+    "color.mp4": "14297061 bytes",
+    "d405.db3": "5228814336 bytes",
+    "joint-sweeps.jsonl": "5275604 bytes",
+    "can-raw.jsonl": "2830425 bytes"
+  },
+  "leader_status": "not_connected; no leader driver or mapping implemented"
+}

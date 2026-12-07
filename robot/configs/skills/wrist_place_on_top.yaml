@@ -1,0 +1,136 @@
+# Upright red soda can onto the observed solid green box top.
+# Apply the operator's object-relative upper-body side grasp; tool XY near the lid plane.
+yolo:
+  model: ../../models/weights/yoloe-26l-seg.pt
+  text_encoder: ../../models/weights/mobileclip2_b.ts
+  device: cpu
+  classes:
+  - red soda can
+  - water bottle
+  - green box
+  text_prompts:
+    green box: green block
+detection:
+  conf_threshold: 0.5
+  class_conf_thresholds:
+    green box: 0.35
+  iou_threshold: 0.45
+localization:
+  min_depth_m: 0.07
+  max_depth_m: 0.65
+  min_depth_pixels: 30
+  max_pose_skew_s: 0.05
+  max_static_sample_distance_s: 0.18
+  max_static_joint_change_rad: 0.003
+observation_fallback:
+  automatic: false
+  pitch_offset_deg: 5.0
+  move_duration_s: 1.5
+grasp_preview:
+  target_offsets_camera_m:
+    marker pen:
+    - 0.0
+    - 0.0
+    - 0.0
+  section_fractions:
+  - 0.65
+  - 0.5
+  - 0.35
+  near_square_ratio: 0.85
+  depth_quantile: 0.5
+  pregrasp_offset_m: 0.04
+  insertion_depth_m: 0.0
+  max_jaw_width_m: 0.09
+  jaw_contact_half_span_m: 0.02
+  opening_clearance_m: 0.024
+  image_border_px: 8
+  minimum_jaw_opening_m: 0.0882
+box_place_preview:
+  max_rim_height_m: 0.1
+  reference_release_z_m: 0.08
+  release_z_m: 0.13
+  rpy_rad:
+  - 0.0
+  - 1.2
+  - 0.0
+scene_clearance:
+  insertion_candidates_m:
+  - 0.0
+  minimum_finger_gap_m: 0.008
+  minimum_table_gap_m: 0.0
+  depth_margin_m: 0.003
+  finger_depth_tip_reserve_m: 0.015
+  table_hue_opencv:
+  - 75
+  - 128
+pick_place_preflight:
+  approach_tilt_ratio: 1.0
+  pregrasp_duration_s: 2.0
+  grasp_duration_s: 1.5
+  lift_to_ready_duration_s: 3.0
+  release_duration_s: 2.0
+  return_to_ready_duration_s: 3.0
+  pickup_lift_m: 0.04
+  pickup_lift_duration_s: 2.0
+  box_rim_margin_m: 0.012
+  carried_object_padding_m: 0.012
+  landing_margin_m: 0.005
+  release_yaw_offsets_deg:
+  - 0
+  - -15
+  - 15
+  - -30
+  - 30
+  - -45
+  - 45
+lift_trial:
+  height_m: 0.03
+  lift_duration_s: 1.0
+  lower_duration_s: 1.0
+gripper_rs:
+  open_angle_rad: 5.0
+  opening_limit_ratio: 0.98
+  close_torque_nm: -1.5
+  hold_torque_nm: -0.3
+  closed_angle_rad: 0.08
+  min_close_time_s: 0.4
+  stall_confirm_s: 0.25
+  settling_velocity_rad_s: 0.1
+  stall_position_tolerance_rad: 0.015
+  torque_rise_noise_factor: 4.0
+  torque_rise_min_fraction: 0.1
+  settled_hold_torque_fraction: 0.5
+  opening_timeout_s: 4.5
+  release_timeout_s: 4.5
+  closing_timeout_s: 5.0
+  parking_timeout_s: 5.0
+  parking_tolerance_rad: 0.08
+placement:
+  release_policy: on_arrival
+  mode: on_top
+  destination_label: green box
+  surface_fit_tolerance_m: 0.004
+  surface_depth_margin_m: 0.003
+  surface_min_span_m: 0.05
+  surface_max_tilt_deg: 5.0
+  landing_margin_m: 0.008
+  release_gap_m: 0.012
+  maximum_release_gap_m: 0.025
+  object_geometry: upright_cylinder
+  release_yaw_deg: 15.0
+  transfer_orientation: upright_heading
+  transfer_xyz_m: [0.30, 0.0, 0.30]
+  transfer_yaw_deg: 0.0
+  retreat_direction: approach
+  retreat_orientation: release
+cylinder_top_grasp:
+  lid_max_tilt_deg: 15.0
+  lid_depth_band_m: 0.012
+  lid_depth_band_by_target_m:
+    water bottle: 0.008
+  lid_fit_tolerance_m: 0.004
+  lid_min_span_m: 0.015
+  maximum_plane_angle_deg: 15.0
+  template_file: ../grasp_templates/upright_can_upper_side.yaml
+  axial_offsets_m: [0.0, 0.01, 0.02]
+  approach_yaw_offsets_deg: [0.0, -15.0, 15.0, -30.0, 30.0]

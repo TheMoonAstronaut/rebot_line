@@ -1,0 +1,122 @@
+{
+  "source": "recorded_operator_drag_demonstration",
+  "keyframe": "frame-002232",
+  "host_t_s": 125240.865307541,
+  "seconds_from_record_start": 149.9373758169968,
+  "q_rad": [
+    0.3606228851954716,
+    1.7038812482089074,
+    0.5247066617012024,
+    0.9189215752696036,
+    0.02758402565898826,
+    -0.036829035834846646,
+    2.4030883877481504
+  ],
+  "joint_names": [
+    "joint1",
+    "joint2",
+    "joint3",
+    "joint4",
+    "joint5",
+    "joint6",
+    "gripper"
+  ],
+  "joint_frame_alignment": "per-joint midpoint-time interpolation; software receipt timestamps",
+  "tcp_base_matrix_nominal_urdf": [
+    [
+      0.9135559081971476,
+      0.33642939247951054,
+      0.22854073263633698,
+      0.45653138244973496
+    ],
+    [
+      -0.3150391873568558,
+      0.9407413440508504,
+      -0.125523041800826,
+      -0.16625080235576423
+    ],
+    [
+      -0.25722735668590563,
+      0.04267302976433002,
+      0.9654082553526852,
+      0.12141181844848781
+    ],
+    [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+    ]
+  ],
+  "tcp_base_xyz_m": [
+    0.45653138244973496,
+    -0.16625080235576423,
+    0.12141181844848781
+  ],
+  "tcp_base_rpy_rad": [
+    0.04417330205264047,
+    0.260151913579461,
+    -0.33207894402575544
+  ],
+  "minimum_urdf_joint_margin_rad": 0.5247066617012024,
+  "fitted_lid_normal_base": [
+    0.008014855865811748,
+    -0.03406844212393556,
+    0.999387364006919
+  ],
+  "lid_fit_inliers": 2384,
+  "lid_fit_samples": 2400,
+  "lid_center_base_m": [
+    0.4587380382062979,
+    -0.16825548621330977,
+    0.14716096595330747
+  ],
+  "tool_XY_plane_to_lid_deg": 13.850201871337582,
+  "tool_YZ_plane_to_lid_deg": 76.17159628809729,
+  "tool_X_angle_below_horizontal_deg": 14.905606680355246,
+  "ik_at_demonstrated_pose": [
+    {
+      "seed": "old_ready_seed",
+      "success": true,
+      "iterations": 13,
+      "error": 9.183621259414378e-05,
+      "q_rad": [
+        0.3606056553497239,
+        1.7037074321986647,
+        0.5244777900335093,
+        0.9189254105219111,
+        0.02760169644823252,
+        -0.036797716900429336
+      ]
+    },
+    {
+      "seed": "demonstrated_seed",
+      "success": true,
+      "iterations": 0,
+      "error": 2.032811707199133e-16,
+      "q_rad": [
+        0.3606228851954716,
+        1.7038812482089074,
+        0.5247066617012024,
+        0.9189215752696036,
+        0.02758402565898826,
+        -0.036829035834846646
+      ]
+    }
+  ],
+  "purpose": "operator-demonstrated upper-can grasp pose; offline reference, not a motion command",
+  "lid_plane_fit_annotation": {
+    "source": "manually inspected cap interior",
+    "ellipse_center_px": [
+      448,
+      307
+    ],
+    "ellipse_axes_px": [
+      72,
+      53
+    ],
+    "ransac_tolerance_m": 0.003
+  },
+  "correct_semantic_plane": "tool XY (normal +Z), rather than tool YZ (normal +X)",
+  "validation_scope": "demonstrated endpoint and SDK IK only; automatic approach/transport/release paths not validated against this new policy"
+}

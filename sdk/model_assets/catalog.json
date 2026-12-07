@@ -1,0 +1,43 @@
+{
+  "schema": 1,
+  "canonical_root": "sdk/model_assets",
+  "defaults": {
+    "camera": "d405",
+    "gripper": "soft",
+    "installation_height_mm": 51,
+    "base_plate_top_mm": 61,
+    "hardware_execution": false
+  },
+  "entry_points": {
+    "arm_control": "../reBotArm_control_py/urdf/RS/urdf/ReBot_Arm_RS.urdf",
+    "wrist_camera": "cameras/d405/d405.urdf",
+    "gripper_soft": "grippers/soft/soft.urdf",
+    "gripper_standard": "grippers/standard/standard.urdf",
+    "geometry_only_soft": "assemblies/ReBot_Arm_RS_soft.urdf",
+    "complete_viewer_soft": "assemblies/ReBot_Arm_RS_soft_d405_table51.urdf",
+    "complete_viewer_standard": "assemblies/ReBot_Arm_RS_standard_d405_table51.urdf",
+    "installation_standard": "installations/ReBot_Arm_RS_table51.urdf"
+  },
+  "runtime_urdfs": [
+    "../reBotArm_control_py/urdf/RS/urdf/ReBot_Arm_RS.urdf",
+    "assemblies/ReBot_Arm_RS_soft.urdf",
+    "assemblies/ReBot_Arm_RS_soft_d405.urdf",
+    "assemblies/ReBot_Arm_RS_soft_d405_table51.urdf",
+    "assemblies/ReBot_Arm_RS_standard.urdf",
+    "assemblies/ReBot_Arm_RS_standard_d405.urdf",
+    "assemblies/ReBot_Arm_RS_standard_d405_table51.urdf",
+    "cameras/d405/d405.urdf",
+    "grippers/soft/soft.urdf",
+    "grippers/standard/standard.urdf",
+    "installations/ReBot_Arm_RS_table51.urdf"
+  ],
+  "printable_cad": {
+    "d405_bracket": "camera_mounts/D405_305_Mount/D405_305_Mount.step",
+    "d435_gemini2_bracket": "camera_mounts/D435_Gemini2_Mount/D435_Gemini2_Mount.step",
+    "soft_finger": "grippers/soft/upstream/source/Soft_Gripper_Finger.step",
+    "soft_mount": "grippers/soft/upstream/source/Soft_Gripper_Mount.step"
+  },
+  "provenance": "source-manifest.json",
+  "historical_sources": "upstream/ contains unmodified source snapshots, not runtime model entry points. Original package:// refs there do not require ROS or the old project to load runtime models.",
+  "camera_scope": "D405 is the active wrist model. D435i body/shared mount and original Gemini2/D435i assembly inputs are archived locally. Top Gemini336/305 capture profiles have no arm-mounted URDF."
+}

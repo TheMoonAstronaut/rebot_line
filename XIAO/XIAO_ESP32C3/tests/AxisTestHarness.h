@@ -17,12 +17,15 @@ void fresh() {
   trial=JogTrial{PROFILE};motion=MotionTelemetry{};
   timer.~StepPulseTimer();new (&timer) StepPulseTimer{STEP_PIN,LIMIT_NEG_PIN,LIMIT_POS_PIN};
   limits=AxisLimits{};home=AxisHoming{};reader=usb_jog::LineReader{};fault=AxisFault::None;
+  positionMove=AxisPositionMove{};
   linked=timerReady=appliedReverse=enabled=haveSequence=false;
   rawMask=stableMask=0;inputRaw=7;
   lastKeysAt=changedAt=lastSequence=lastReport=lastTotal=0;
+  keyTimeoutCount=keyTimeoutGapMs=keyTimeoutSequence=0;
   ackAt=homeHoldAt=0;ackTiming=ackUsed=homeTiming=homePending=false;originOffset=0;
   seenEnds=acknowledgedEnd=0;originSeen=zeroSequence=originLowAt=originHighAt=0;
   originPending=originLowTiming=originHighTiming=manualReference=false;pendingOrigin=0;
+  automaticReferenceFrozen=false;
   sequence=nextFrame=0;previousMask=-1;setup();
 }
 void run(uint32_t ms,int mask=0,bool heartbeat=true) {

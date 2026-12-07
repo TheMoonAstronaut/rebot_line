@@ -1,0 +1,8 @@
+{
+  "source": "live_can",
+  "requested_opening_m": 0.04183302089834521,
+  "expected_grasp": "holding",
+  "ground_truth": "onsite_user_confirmed_and_parked_image_shows_pen_between_fingers",
+  "evidence_image": "pen-held.jpg",
+  "run_dir": "/home/seeed/reBot_line/work/pen-obb-live.mpk5d0rt"
+}

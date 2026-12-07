@@ -1,0 +1,4 @@
+model: standard
+label: 标准夹爪
+assembly_urdf: ../../../sdk/model_assets/grippers/standard/standard.urdf
+max_opening_mm: 90.0

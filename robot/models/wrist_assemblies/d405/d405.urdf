@@ -1,0 +1,30 @@
+<?xml version="1.0"?>
+<!-- Nominal frame geometry from the D405 M305 assembly in rebotarm_ros2
+     and the RealSense D405 description. Check against the actual mount. -->
+<robot name="d405_wrist_assembly">
+  <link name="gripper_end"/>
+  <link name="camera_mount_link"/>
+  <link name="camera_bottom_screw_frame"/>
+  <link name="camera_link"/>
+  <link name="camera_color_optical_frame"/>
+  <joint name="gripper_to_mount" type="fixed">
+    <parent link="gripper_end"/>
+    <child link="camera_mount_link"/>
+    <origin xyz="-0.1201 0.0003 0.0507" rpy="1.5827 0.0024 1.5515"/>
+  </joint>
+  <joint name="mount_to_bottom_screw" type="fixed">
+    <parent link="camera_mount_link"/>
+    <child link="camera_bottom_screw_frame"/>
+    <origin xyz="-0.0003 0.0443 -0.0093" rpy="-0.0225 -1.0448 -1.5460"/>
+  </joint>
+  <joint name="bottom_screw_to_camera_link" type="fixed">
+    <parent link="camera_bottom_screw_frame"/>
+    <child link="camera_link"/>
+    <origin xyz="0.01085 0.009 0.021"/>
+  </joint>
+  <joint name="camera_to_color_optical" type="fixed">
+    <parent link="camera_link"/>
+    <child link="camera_color_optical_frame"/>
+    <origin rpy="-1.5707963267948966 0 -1.5707963267948966"/>
+  </joint>
+</robot>

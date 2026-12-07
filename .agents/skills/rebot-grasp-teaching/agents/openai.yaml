@@ -1,0 +1,3 @@
+interface:
+  display_name: "主从臂示教与抓取优化"
+  short_description: "采集主臂请求、从臂反馈与RGB-D，分析拖动或遥操作示教并验证物体相对模板"

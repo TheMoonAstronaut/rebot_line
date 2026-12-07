@@ -1,0 +1,200 @@
+{
+  "files": [
+    {
+      "path": "assemblies/ReBot_Arm_RS_soft.urdf",
+      "sha256": "f0fc0dcf99722ae1097fd230f3e631bc4522523bbfd8c9a835130d3521746dfa"
+    },
+    {
+      "path": "assemblies/ReBot_Arm_RS_soft_d405.urdf",
+      "sha256": "20a31f357d0047017403afff2e3889b85a36bb7d7f3be4643686603b09ec860f"
+    },
+    {
+      "path": "assemblies/ReBot_Arm_RS_soft_d405_table51.urdf",
+      "sha256": "a7c0565d7e5c1ad306a229ef157b32e18a5c27d07c2d7354aedf36bf11cb93c2"
+    },
+    {
+      "path": "assemblies/ReBot_Arm_RS_standard.urdf",
+      "sha256": "ead417fb1c3431f51fd059f3f9556ebc73e2752585bb33d2f56ef70622ee64b6"
+    },
+    {
+      "path": "assemblies/ReBot_Arm_RS_standard_d405.urdf",
+      "sha256": "c80a77d4df72df664048195b995c8b6f97852fd389cec089325d9d1dc64dc932"
+    },
+    {
+      "path": "assemblies/ReBot_Arm_RS_standard_d405_table51.urdf",
+      "sha256": "11dedc30df33abc25152a35fbbb7dded5b1a51598f4d41f1c7873d112e0b2c6c"
+    },
+    {
+      "path": "camera_mounts/D405_305_Mount/D405_305_Mount.stl",
+      "sha256": "8f3b8ebbb55b1376c4d3341562ffde0bfc3ccf9dabdce2e233d8b5bd999ee276"
+    },
+    {
+      "path": "cameras/d405/d405.urdf",
+      "sha256": "1232ca9694fc9bf58044493a8cde53c688e3c50b8e2ff54ec3921002dbe45ce4"
+    },
+    {
+      "path": "cameras/d405/meshes/d405.stl",
+      "sha256": "a248f41149d12b28311829feecbe7a80cf1481fd05e0f5df2c4c7ecd556edd48"
+    },
+    {
+      "path": "grippers/soft/meshes/soft_gripper_left_finger.STL",
+      "sha256": "0daa3ce242988ff63a76426b51025fada93b2b16e6fac0935e437eec36182431"
+    },
+    {
+      "path": "grippers/soft/meshes/soft_gripper_left_mount.STL",
+      "sha256": "5fc33f067dbf99d443c8311b90176873955d90edc53d4d2695224c6f49df8c83"
+    },
+    {
+      "path": "grippers/soft/meshes/soft_gripper_right_finger.STL",
+      "sha256": "1f6436e2844c52ef31e746cdab793d9804c6d790737804bd2e42f6f8874917bd"
+    },
+    {
+      "path": "grippers/soft/meshes/soft_gripper_right_mount.STL",
+      "sha256": "bbd03015432bf56017eebd71d593e66f5a65f3d4b389dac96874900729d10b33"
+    },
+    {
+      "path": "grippers/soft/soft.urdf",
+      "sha256": "e0164b2c87b404a03fa9f09fbd6ab9074203eda178321c2a4c4becde30507097"
+    },
+    {
+      "path": "grippers/standard/standard.urdf",
+      "sha256": "aa7c0d1bde9f93478921aa0ea768d072b06d2e09b99fcf5df8692ba3ea73cfe6"
+    },
+    {
+      "path": "installations/ReBot_Arm_RS_table51.urdf",
+      "sha256": "601f744ae0e4537080c997155ce21d223c7970692343fb9cf84a247ee10b1180"
+    },
+    {
+      "path": "../reBotArm_control_py/urdf/RS/meshes/shared/base_link.STL",
+      "sha256": "af1df69639fb1f1022ad94ca1537157f8dbef379ec37fd75d8901d30d4061cbe"
+    },
+    {
+      "path": "../reBotArm_control_py/urdf/RS/meshes/shared/gripper_end.STL",
+      "sha256": "d52ed4bb37754fa9d57cc21b4be3b9f90373b6d5594c521e7c3cd3a1adf5ba62"
+    },
+    {
+      "path": "../reBotArm_control_py/urdf/RS/meshes/shared/gripper_left.STL",
+      "sha256": "1f604d582dc23814948c5b07c034672690b78b76acad25f3650d90e3fa8165cd"
+    },
+    {
+      "path": "../reBotArm_control_py/urdf/RS/meshes/shared/gripper_right.STL",
+      "sha256": "b6b5c4df5b71c24e382c602daa977884e4fa1aaa24f7937f5a7d26dea9784aed"
+    },
+    {
+      "path": "../reBotArm_control_py/urdf/RS/meshes/shared/link1.STL",
+      "sha256": "60860556dd91b15eff0bb7d3a5bffcf4b34ac98156c542f203ad6ce755be2d1d"
+    },
+    {
+      "path": "../reBotArm_control_py/urdf/RS/meshes/shared/link2.STL",
+      "sha256": "f3653afa47f7f2ee9733416e56c52745b5eaafd23ca6c84360dffd440e12668d"
+    },
+    {
+      "path": "../reBotArm_control_py/urdf/RS/meshes/shared/link3.STL",
+      "sha256": "3d6502345c14bd2d6c5b9c394672efdaa2b787cc81a0bed23a0bde574e787a28"
+    },
+    {
+      "path": "../reBotArm_control_py/urdf/RS/meshes/shared/link4.STL",
+      "sha256": "431e5e7365ba31df598207dee6d48ff3051ec32f6d42dcae8e3b25e7807617c4"
+    },
+    {
+      "path": "../reBotArm_control_py/urdf/RS/meshes/shared/link5.STL",
+      "sha256": "e8888083f0cf597e7f0afb7b273b81f55df7ef45eee706dbf840c9ef365c7b1e"
+    },
+    {
+      "path": "../reBotArm_control_py/urdf/RS/meshes/shared/link6.STL",
+      "sha256": "29a7809bde57f21b536588e78e66bec137f1fbe50308b71ffa842b6efbb109fd"
+    },
+    {
+      "path": "../reBotArm_control_py/urdf/RS/meshes/visual/cnc2.STL",
+      "sha256": "fa41ae81c68a7ce3ad49c3680ac7cde88fa5d02984298846f3c6fa6a28d009db"
+    },
+    {
+      "path": "../reBotArm_control_py/urdf/RS/meshes/visual/cnc3.STL",
+      "sha256": "4018cd61ac7d6dd97cfe45cb7b0480d0275476757c2afc61bf05bd287fad3ca4"
+    },
+    {
+      "path": "../reBotArm_control_py/urdf/RS/meshes/visual/cnc4.STL",
+      "sha256": "6a85571eaedbbf06a799a89fd56d9cf3778070cd852ec6cb6da285ec34a35dec"
+    },
+    {
+      "path": "../reBotArm_control_py/urdf/RS/meshes/visual/cnc5.STL",
+      "sha256": "1772159cd66b600c0ed0db67c7f5c33865ee09e9b2dae02339d95d9cef158489"
+    },
+    {
+      "path": "../reBotArm_control_py/urdf/RS/meshes/visual/cnc7.STL",
+      "sha256": "2d6088744c7d5195fc3f78d930dba9a9843ad208b2a6243fade1aaf17fecc782"
+    },
+    {
+      "path": "../reBotArm_control_py/urdf/RS/meshes/visual/cnc_left.STL",
+      "sha256": "8f8ed951fad05dd5e3fec04f697864a64e394db9138d72fdfa62f8f047388aa6"
+    },
+    {
+      "path": "../reBotArm_control_py/urdf/RS/meshes/visual/cnc_right.STL",
+      "sha256": "d7be82297465675b19b5651f3e25c5bab82d33a20bab2aa48ddffbbcf8c65072"
+    },
+    {
+      "path": "../reBotArm_control_py/urdf/RS/meshes/visual/motor_2_3.STL",
+      "sha256": "509d445fa6cade769d0c9865b5ae7e6d7ae7cf05496ade798e293edc834f9725"
+    },
+    {
+      "path": "../reBotArm_control_py/urdf/RS/meshes/visual/motor_4.STL",
+      "sha256": "2251e479b009b2c1335e0c932dd44bf3f170cf55fec1febd944ae087bbbcac22"
+    },
+    {
+      "path": "../reBotArm_control_py/urdf/RS/meshes/visual/motor_5.STL",
+      "sha256": "87a9380b8441116d1e31eafcdd2900a06eb3ad9a0858b7715b41485660af07b4"
+    },
+    {
+      "path": "../reBotArm_control_py/urdf/RS/meshes/visual/motor_6.STL",
+      "sha256": "a488f0f5d5727b2086f1511570f06a722b6e6312894ba12d7eacd0614208d527"
+    },
+    {
+      "path": "../reBotArm_control_py/urdf/RS/meshes/visual/motor_7.STL",
+      "sha256": "4e019eae9e44376b9d876eae995535bcca7761e4083a3ed0d8705d25cffa9dc1"
+    },
+    {
+      "path": "../reBotArm_control_py/urdf/RS/meshes/visual/pla2_black.STL",
+      "sha256": "3334ffafff11e43f2bc6102e734e2fe0b61369ae5dd657163c01e005f5fa753d"
+    },
+    {
+      "path": "../reBotArm_control_py/urdf/RS/meshes/visual/pla2_green.STL",
+      "sha256": "3c1445d686ec45637f2ca16546b23c06a1671ae4266b7df0ae00671e1b093431"
+    },
+    {
+      "path": "../reBotArm_control_py/urdf/RS/meshes/visual/pla3_black_without_seeed_badge.STL",
+      "sha256": "3cc986a724bb7e22acba8b2c905fcd6d0d2d7f9b1094e64a4960f24cc94f146e"
+    },
+    {
+      "path": "../reBotArm_control_py/urdf/RS/meshes/visual/pla3_green.STL",
+      "sha256": "7aee9689f19b6cb697bc81e2005b2652a1fad2887798108d96500bd82796b212"
+    },
+    {
+      "path": "../reBotArm_control_py/urdf/RS/meshes/visual/pla3_seeed_badge_with_counters.STL",
+      "sha256": "24f7fb2daafafc408eda5a23b7a71cad6a0de65533a2d8ea0703916bf3857a1f"
+    },
+    {
+      "path": "../reBotArm_control_py/urdf/RS/meshes/visual/pla3_seeed_wordmark_backing.STL",
+      "sha256": "b837592ca2910576526e3806f0c96c19e3eac8ba197e38149f1e7935932b4208"
+    },
+    {
+      "path": "../reBotArm_control_py/urdf/RS/meshes/visual/pla5_green.STL",
+      "sha256": "d8810ec3fe0a9cb56d5fb9939d6f826b8cc62dd2691131aa44ccf9f9d01cc547"
+    },
+    {
+      "path": "../reBotArm_control_py/urdf/RS/meshes/visual/pla7_green.STL",
+      "sha256": "00b3c3d51f6f756ab96fc65a229610b952ce4a8be927e2ec404bacbcf43f4afc"
+    },
+    {
+      "path": "../reBotArm_control_py/urdf/RS/meshes/visual/pla_left.STL",
+      "sha256": "0e774ab0bf2975792982adf646465c7ed1ff35b9ed0ad9bf3fb14c9d7480ebef"
+    },
+    {
+      "path": "../reBotArm_control_py/urdf/RS/meshes/visual/pla_right.STL",
+      "sha256": "43556446abbbecd847bb09a4dc13d4ef2aa266a9ba904e5ac9ccff89a3c8280d"
+    },
+    {
+      "path": "../reBotArm_control_py/urdf/RS/urdf/ReBot_Arm_RS.urdf",
+      "sha256": "537a2f5a4ba71eeefe49f09fb9f56379f63635f44835147a4e44da3cac944425"
+    }
+  ]
+}

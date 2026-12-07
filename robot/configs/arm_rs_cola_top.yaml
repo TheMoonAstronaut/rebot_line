@@ -1,0 +1,17 @@
+# Cola-only observation/transfer pose; regular objects use arm_rs.yaml.
+urdf: ../../sdk/reBotArm_control_py/urdf/RS/urdf/ReBot_Arm_RS.urdf
+hardware_config: ../../sdk/reBotArm_control_py/config/rebotarm_rs.yaml
+base_frame: base_link
+wrist_frame: gripper_end
+joint_names: [joint1, joint2, joint3, joint4, joint5, joint6]
+operating_joint_limits_deg:
+  joint1: [-80.0, 80.0]
+operating_joint_margin_deg: 1.0
+gripper_check:
+  parked_joint_tolerances_rad:
+    joint1: 0.025
+ready_pose:
+  xyz_m: [0.30, 0.0, 0.30]
+  rpy_rad: [0.0, 0.95, 0.0]
+  preview_duration_s: 6.0
+  commissioning_max_joint_velocity_rad_s: 0.25

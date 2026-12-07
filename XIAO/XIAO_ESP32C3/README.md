@@ -1,5 +1,7 @@
 # XIAO ESP32-C3 同步带控制
 
+2026-12-03 新增目标脉冲定位扩展，仍兼容协议4手动点动与现有S3。`CAPS`查询能力、`MOVE`使用原点版本/递增ID/绝对目标/频率/脉冲预算；保留USR3解锁、按键/心跳/定时器租约/限位停止，自动经过原点时冻结当前参考，到位保持驱动。最高854 Hz、128000脉冲/请求和180秒硬时限；主机另检查成功动作参考、软行程、时间和机械臂转运停放条件。详见[定位程序](../../robot/docs/line_docking.md)。12组C++模拟控制测试及PC命令往返通过，ESP32-C3编译成功，本轮未烧录，也未改S3固件或恢复自动寻零。
+
 `axis_c3_diagnostic/` 用于通过 PC 的 USB 串口识别控制板并读取光电开关输入。
 `axis_c3_jog/` 是双板 USB 点动固件。屏幕端搭配 `panel_s3_jog`，PC 运行 `tools/run_usb_jog.py`。
 开发板选 `esp32:esp32:XIAO_ESP32C3`，启用 `USB CDC On Boot`。
@@ -62,6 +64,8 @@ PYTHONDONTWRITEBYTECODE=1 python3 tools/check_axis_inputs.py --seconds 180
 ## 当前现场版本（2026-11-23，协议 4）
 
 根据现场测试反馈，当前正式构建暂时禁用自动寻零命令与 USR1+USR2 长按入口（`AxisControl.h` 中 `HOMING_ENABLED=false`）。仅测试构建显式启用保留的自动寻零代码。普通点动仍是 20 Hz 起步、2 秒升到 6827 Hz，按住持续运行，松手停止，目标约 80 mm/s。
+
+排查点动后自行锁定时，可用 `tools/run_usb_jog.py --trace-jog` 记录 S3 原始按键掩码变化和心跳间隔。支持 `LINK_DIAG` 的 C3 固件在桥接查询时返回本次运行的按键心跳超时次数、最近一次超时的间隔和最后接收序号。用日志中的 `axis_seq` 对齐 C3 的 `last_seq`。原有点动、锁定和限位逻辑继续生效。
 
 ### 端部限位停机锁定
 

@@ -6,11 +6,20 @@ int main() {
   assert(trial.moving() && trial.targetHz(millis())==6827 && timer.status().total>400);
   run(5,4);auto stopped=timer.status().total;run(1500,4);
   assert(!enabled && timer.status().total==stopped);run(50);run(500,1);assert(!enabled);
+  assert(keyTimeoutCount==0);
   puts("PASS normal jog 5s / 6827Hz / USR3 immediate stop / no held-stop re-arm");
 
   fresh();arm();run(1000,1);run(400,1,false);stopped=timer.status().total;
+  const auto lastHeartbeatSequence=lastSequence;
+  assert(keyTimeoutCount==1 && keyTimeoutGapMs>=usb_jog::KEYS_TIMEOUT_MS);
   run(300,1);assert(!linked && !enabled && timer.status().total==stopped);
   run(50);run(500,1);assert(!enabled && timer.status().total==stopped);
+  char report[120];
+  snprintf(report,sizeof(report),"{\"type\":\"LINK_DIAG\",\"timeouts\":1,\"gap_ms\":%u,\"seq\":%u}",
+           keyTimeoutGapMs,lastHeartbeatSequence);
+  receive(R"({"cmd":"LINK_DIAG"})");
+  assert(Serial.tx.find(report)!=std::string::npos);
+  assert(!enabled && timer.status().total==stopped);
   puts("PASS heartbeat lock / held reconnect cannot resume");
 
   fresh();arm();run(1000,1);pins[LIMIT_POS_PIN]=0;stopped=timer.status().total;

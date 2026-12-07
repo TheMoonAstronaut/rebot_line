@@ -1,0 +1,199 @@
+{
+  "status": "live_new_upright_heading_transition_and_green_box_placement_passed",
+  "placed_successfully": true,
+  "source": "live_d405_and_passive_CAN",
+  "target": "water bottle",
+  "destination": "green box",
+  "transition": {
+    "requested_xyz_m": [
+      0.3,
+      0,
+      0.3
+    ],
+    "mode": "upright_heading",
+    "heading_deg": 0,
+    "planned_rpy_rad": [
+      -0.10641494070172808,
+      0.12313948129303487,
+      0.0
+    ],
+    "actual_feedback": {
+      "source": "live_passive_can",
+      "sample_time_s": 140647.507985775,
+      "measured_joints_rad": [
+        0.005177264157895727,
+        0.3560807237486061,
+        0.5171511642164759,
+        -0.28743403602539747,
+        0.002492756816764609,
+        0.10373703368228104
+      ],
+      "target_joints_rad": [
+        0.00021130717627394953,
+        0.35761661473949374,
+        0.5167756893560106,
+        -0.2822988618877743,
+        0.00011455881137860689,
+        0.10642905498463326
+      ],
+      "max_joint_error_rad": 0.005135174137623155,
+      "measured_wrist5_6_deg": [
+        0.142824444953078,
+        5.943694209201169
+      ],
+      "target_wrist5_6_deg": [
+        0.006563736398029447,
+        6.097935668185262
+      ],
+      "old_transition_wrist5_6_deg": [
+        -75.9475317,
+        -8.6828054
+      ],
+      "tcp_xyz_estimate_from_measured_joints_nominal_urdf_m": [
+        0.2995897850489387,
+        -0.0010469581975715405,
+        0.2991296172278909
+      ],
+      "old_transition_source": "prior completed trial water-cap-strong-live.KDVYKCjx, different fresh grasp frame"
+    },
+    "new_transition_executed": true
+  },
+  "configuration": "skill-config.yaml",
+  "grasp": {
+    "contact_below_lid_m": 0.010819355134078968,
+    "lid_fit_band_m": 0.008,
+    "hold_torque_nm": -1.0,
+    "grip_force": {
+      "lift": {
+        "samples": 551,
+        "median_actual_torque_nm": -0.6381017776760503,
+        "median_feedforward_nm": -1.0004119935912104
+      },
+      "transfer_and_lower": {
+        "samples": 1603,
+        "median_actual_torque_nm": -0.5983672846570529,
+        "median_feedforward_nm": -1.0004119935912104
+      },
+      "await_release": {
+        "samples": 5662,
+        "median_actual_torque_nm": -0.588967727168688,
+        "median_feedforward_nm": -1.0004119935912104
+      }
+    }
+  },
+  "preflight": {
+    "source": "live_d405",
+    "frame_t_s": 140601.073022918,
+    "landing_margin_m": 0.012459725065880294,
+    "carried_upright": {
+      "status": "passed",
+      "maximum_bottle_tilt_deg": 0.0008495395289079633,
+      "allowed_tilt_deg": 1.0,
+      "limiting_stage": "lower"
+    },
+    "scene_shape_sha256": "185bfc519f4823b9d2aac68d2defe372477a0ed3f6d3af69af711ec02cfd9480",
+    "mask_coverage": 1.0,
+    "mask_iou": 0.7271039144321474
+  },
+  "verification": {
+    "carried_image": "carried.jpg",
+    "before_release": "fresh wrist image plus onsite alignment confirmation",
+    "after_release": "fresh wrist image plus onsite independent standing confirmation",
+    "final_image": "final-parked.jpg",
+    "final_image_actually_viewed": true,
+    "final_image_conclusion": "whole bottle upright on green box",
+    "autonomous_visual_release_fully_validated": false,
+    "limitation": "bottle bottom occluded at release pose; onsite observations supplemented wrist images"
+  },
+  "recovery_history": {
+    "earlier_two_empty_observation_faults": true,
+    "onsite_connection_fix": "user found and addressed loose or tensioned external connection",
+    "unpowered_readonly_attempts": "user clarified power had not actually been on; all seven replied after power on",
+    "after_fix": "30 readonly rounds, ten-second initial static hold, four observation round trips, and complete formal trial without recurring feedback fault",
+    "earlier_fault_diagnosis": {
+      "observed_initiating_failure": "motor 2 type-2 feedback stops before the stale-feedback protection",
+      "motor2_last_relative_to_protection_s": -0.33578476100228727,
+      "motor2_last_fault_bits": 0,
+      "motor2_last_position_rad": 0.18388875286748155,
+      "motor2_last_target_rad": 0.19002476964720982,
+      "motor2_last_temperature_c": 35.0,
+      "other_arm_motors_still_reply": [
+        1,
+        3,
+        4,
+        5,
+        6
+      ],
+      "cause_confirmed": false,
+      "earlier_all_seven_silent_queries": "User clarified that power had not actually been on; all seven replied normally once power was on",
+      "new_transition_executed": false,
+      "fault_occurs_in": "empty observation move to existing ready pose, before perception/grasp/transition",
+      "no_safety_thresholds_relaxed": true
+    },
+    "current_power": "ON, seven drives Reset"
+  },
+  "parked_audit": {
+    "status": "parked_and_reset_verified",
+    "max_arm_zero_error_rad": 0.010482232086360455,
+    "gripper_position_rad": 0.024275248870253563,
+    "pending_home": false,
+    "motors": {
+      "1": {
+        "mode": 0,
+        "faults": 0,
+        "fresh": true
+      },
+      "2": {
+        "mode": 0,
+        "faults": 0,
+        "fresh": true
+      },
+      "3": {
+        "mode": 0,
+        "faults": 0,
+        "fresh": true
+      },
+      "4": {
+        "mode": 0,
+        "faults": 0,
+        "fresh": true
+      },
+      "5": {
+        "mode": 0,
+        "faults": 0,
+        "fresh": true
+      },
+      "6": {
+        "mode": 0,
+        "faults": 0,
+        "fresh": true
+      },
+      "7": {
+        "mode": 0,
+        "faults": 0,
+        "fresh": true
+      }
+    }
+  },
+  "home_confirmed": true,
+  "gripper_home_confirmed": true,
+  "seven_reset_confirmed": true,
+  "pending_home": false,
+  "all_control_and_recording_processes_stopped": true,
+  "software_regression": {
+    "passed": 215,
+    "log": "tests-final-lid-policy.log"
+  },
+  "post_live_hardening": {
+    "shared_water_lid_fit_band_m": 0.008,
+    "diagnostic_fields": [
+      "lid_fit_region",
+      "lid_fit_diagnostics"
+    ],
+    "real_failure_pointcloud_regression": "../../robot/tests/fixtures/blue_cap_depth_points.npz",
+    "old_12mm_cap_wall_refit_over_15deg_remains_rejected": true,
+    "recorded_success_replay_stages": 10,
+    "recorded_success_replay_trajectory_identical": true,
+    "no_additional_hardware_motion_for_hardening": true
+  }
+}

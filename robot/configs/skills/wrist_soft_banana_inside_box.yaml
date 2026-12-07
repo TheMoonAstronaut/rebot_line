@@ -1,0 +1,124 @@
+# Fixed banana grasp offsets for the current wrist camera setup.
+# The effective contact plane remains to be measured.
+yolo:
+  model: ../../models/weights/yoloe-26l-seg.pt
+  text_encoder: ../../models/weights/mobileclip2_b.ts
+  device: cpu
+  classes:
+  - yellow banana
+  - box
+  text_prompts:
+    box: green open box
+  image_size: 1280
+detection:
+  conf_threshold: 0.5
+  class_conf_thresholds:
+    box: 0.35
+  iou_threshold: 0.45
+  require_complete_labels:
+  - box
+  image_border_px: 8
+localization:
+  min_depth_m: 0.07
+  max_depth_m: 0.65
+  min_depth_pixels: 30
+  max_pose_skew_s: 0.05
+  max_static_sample_distance_s: 0.18
+  max_static_joint_change_rad: 0.003
+observation_fallback:
+  automatic: true
+  pitch_offset_deg: 5.0
+  edge_pitch_offset_deg: 10.0
+  move_duration_s: 1.5
+grasp_preview:
+  pose_strategy: auto  # Prefer the vertical approach used in the successful grasp.
+  target_offsets_camera_m:
+    marker pen:
+    - 0.0
+    - 0.0
+    - 0.0
+    yellow banana:
+    - 0.013  # Wrist camera optical +X, toward image right.
+    - 0.010  # Wrist camera optical +Y, toward image bottom.
+    - 0.0
+  section_fractions:
+  - 0.38  # Start with the section used in the previous successful live grasp.
+  - 0.5
+  - 0.35
+  - 0.65
+  near_square_ratio: 0.85
+  depth_quantile: 0.5
+  pregrasp_offset_m: 0.065
+  max_jaw_width_m: 0.09
+  jaw_contact_half_span_m: 0.02
+  opening_clearance_m: 0.024
+  image_border_px: 8
+  contact_point_tool_x_m: 0.02
+box_place_preview:
+  max_rim_height_m: 0.1
+  reference_release_z_m: 0.08
+  release_z_m: 0.13
+  rpy_rad:
+  - 0.0
+  - 1.2
+  - 0.0
+scene_clearance:
+  insertion_candidates_m:
+  - 0.010  # Preferred insertion from the previous successful live grasp.
+  - 0.007
+  - 0.004
+  minimum_finger_gap_m: 0.008
+  minimum_table_gap_m: 0.0  # Require strictly positive clearance after the depth reserve.
+  depth_margin_m: 0.003
+  finger_depth_tip_reserve_m: 0.015
+  table_hue_opencv:
+  - 10
+  - 39
+pick_place_preflight:
+  approach_tilt_ratio: 0.2
+  pregrasp_duration_s: 2.0
+  grasp_duration_s: 1.5
+  lift_to_ready_duration_s: 3.0
+  release_duration_s: 2.0
+  return_to_ready_duration_s: 3.0
+  pickup_lift_m: 0.075
+  transport_pickup_lift_m: 0.050
+  transport_pregrasp_offset_m: 0.050
+  transport_release_pitch_offsets_deg: [0, -10, -20]
+  pickup_lift_duration_s: 2.0
+  box_rim_margin_m: 0.012
+  carried_object_padding_m: 0.012
+  landing_margin_m: 0.005
+  release_yaw_offsets_deg:
+  - 0
+  - -15
+  - 15
+  - -30
+  - 30
+  - -45
+  - 45
+lift_trial:
+  height_m: 0.03
+  lift_duration_s: 1.0
+  lower_duration_s: 1.0
+gripper_rs:
+  open_angle_rad: 5.0
+  opening_limit_ratio: 0.98
+  close_torque_nm: -1.5
+  hold_torque_nm: -0.3
+  closed_angle_rad: 0.08
+  min_close_time_s: 0.4
+  stall_confirm_s: 0.25
+  settling_velocity_rad_s: 0.1
+  stall_position_tolerance_rad: 0.015
+  torque_rise_noise_factor: 4.0
+  torque_rise_min_fraction: 0.1
+  settled_hold_torque_fraction: 0.5
+  opening_timeout_s: 4.5
+  release_timeout_s: 4.5
+  closing_timeout_s: 5.0
+  parking_timeout_s: 5.0
+  parking_tolerance_rad: 0.08
+placement:
+  mode: inside_box
+  release_policy: on_arrival

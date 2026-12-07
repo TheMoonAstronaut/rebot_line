@@ -1,10 +1,12 @@
 # reBot Line
 
+机器人抓放、滑台联动和示教的对话入口见 [AGENTS.md](AGENTS.md)。新环境按 [SDK 依赖](sdk/README.md) 和[机器人软件安装](robot/README.md#离线识别)准备。[最新实机验收](docs/validation/2026-12-04.md)包含滑台联动的 213.56 mm 带物抓放及 300.64 mm 带物通行记录。
+
 滑台双板控制程序：XIAO ESP32-C3 负责 STEP / DIR / EN、两端限位和原点输入；XIAO ESP32-S3 Plus 屏幕负责显示和 USR1 / USR2 / USR3 按键；PC 通过两路 USB 串口转发按键与状态。
 
 ## 当前版本
 
-2026-11-23 现场修复版，C3、S3 和 PC 配套使用协议 **4**。自动寻零入口暂时关闭；D5 经过原点校零功能启用。
+2026-12-04 联动验收版。C3、S3 和 PC 配套使用协议 **4**。C3 提供 `CAPS` 和 `MOVE` 供自动停靠，手动经过 D5 建立零点，自动寻零入口暂时关闭。[联动定位与桥接配置](robot/docs/line_docking.md)
 
 - USR1 正向、USR2 反向，按住运行、松开停止；普通点动从 20 Hz 在 2 秒内升到 6827 Hz，按现有传动参数估算约 80 mm/s。
 - 锁定时长按 USR3 约 1 秒，松开全部按键后进入 READY；READY / 点动时按 USR3 立即停止并锁定。
@@ -93,4 +95,4 @@ python3 tools/run_usb_jog.py
 python3 tools/run_control_tests.py
 ```
 
-当前通过 **11 组 C++ 测试和 4 组 PC 协议测试**。构建产物、临时备份和现场 USB 日志保存在本地，不纳入版本控制。
+当前通过 **12 组 C++ 测试和 10 项 PC 协议测试**。构建产物、临时备份和现场 USB 日志保存在本地。

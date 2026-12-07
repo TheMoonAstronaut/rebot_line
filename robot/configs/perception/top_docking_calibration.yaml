@@ -1,0 +1,23 @@
+version: 1
+commissioned: false
+registration_id: null
+frame_id: line_x
+camera_model: Gemini 336
+serial: null
+optical_frame: null
+image_wh: null
+K: null
+# Obtain from the fixed zero board, its dimensions, and the verified rail +X direction.
+axis_camera_unit: null
+origin_camera_m: null
+projection_mode: reference_plane  # RGB coarse docking only; has object-height parallax.
+table_normal_camera_unit: null  # Points from the tabletop toward objects above it.
+object_reference_height_m:
+  yellow banana: null
+  box: null
+labels: [yellow banana, box]
+confidence_thresholds:
+  yellow banana: 0.5
+  box: 0.35
+depth_window_m: [0.30, 3.0]
+minimum_depth_pixels: 30

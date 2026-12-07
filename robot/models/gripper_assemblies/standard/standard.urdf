@@ -1,0 +1,90 @@
+<?xml version='1.0' encoding='utf-8'?>
+<robot name="standard_gripper_assembly">
+  <material name="rs_base_black">
+    <color rgba="0.055 0.065 0.060 1" />
+  </material>
+  <material name="rs_motor_black">
+    <color rgba="0.045 0.052 0.049 1" />
+  </material>
+  <material name="rs_pla_black">
+    <color rgba="0.090 0.106 0.102 1" />
+  </material>
+  <material name="rs_wordmark_black">
+    <color rgba="0.010 0.012 0.011 1" />
+  </material>
+  <material name="rs_anodized_silver">
+    <color rgba="0.720 0.760 0.730 1" />
+  </material>
+  <material name="rs_seeed_green">
+    <color rgba="0.725 0.835 0.118 1" />
+  </material>
+  <link name="gripper_end" />
+  <link name="gripper_left">
+    <inertial>
+      <origin xyz="-0.004352194953 0.02887219666 0.007481036235" rpy="0 0 0" />
+      <mass value="0.0559" />
+      <inertia ixx="3.625113031e-05" ixy="3.480513097e-06" ixz="-4.464819266e-06" iyy="3.151591629e-05" iyz="4.986072156e-06" izz="2.038162557e-05" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="../../../../sdk/reBotArm_control_py/urdf/RS/meshes/visual/pla_left.STL" />
+      </geometry>
+      <material name="rs_pla_black" />
+    </visual>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="../../../../sdk/reBotArm_control_py/urdf/RS/meshes/visual/cnc_left.STL" />
+      </geometry>
+      <material name="rs_anodized_silver" />
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="../../../../sdk/reBotArm_control_py/urdf/RS/meshes/shared/gripper_left.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <link name="gripper_right">
+    <inertial>
+      <origin xyz="0.004352194953 -0.02887219666 0.007481036235" rpy="0 0 0" />
+      <mass value="0.0559" />
+      <inertia ixx="3.625113031e-05" ixy="3.480513097e-06" ixz="4.464819266e-06" iyy="3.151591629e-05" iyz="-4.986072156e-06" izz="2.038162557e-05" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="../../../../sdk/reBotArm_control_py/urdf/RS/meshes/visual/pla_right.STL" />
+      </geometry>
+      <material name="rs_pla_black" />
+    </visual>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="../../../../sdk/reBotArm_control_py/urdf/RS/meshes/visual/cnc_right.STL" />
+      </geometry>
+      <material name="rs_anodized_silver" />
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="../../../../sdk/reBotArm_control_py/urdf/RS/meshes/shared/gripper_right.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="gripper_joint1" type="prismatic">
+    <origin xyz="-0.041939 -7.3385E-05 0" rpy="1.5708 -1.5708 0" />
+    <parent link="gripper_end" />
+    <child link="gripper_left" />
+    <axis xyz="0 0 1" />
+    <limit lower="0" upper="0.05" effort="500" velocity="10" />
+  </joint>
+  <joint name="gripper_joint2" type="prismatic">
+    <origin xyz="-0.041939 7.3385E-05 0" rpy="-1.5708 -1.5708 0" />
+    <parent link="gripper_end" />
+    <child link="gripper_right" />
+    <axis xyz="0 0 1" />
+    <limit lower="0" upper="0.05" effort="500" velocity="10" />
+  </joint>
+</robot>

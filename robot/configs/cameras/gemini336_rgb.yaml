@@ -1,0 +1,12 @@
+# Read-only RGB capture. No guessed depth; use a calibrated height-plane X projection.
+model: Gemini 336
+serial: CP9JA530003A
+width: 1920
+height: 1080
+fps: 8
+color_format: MJPG
+rgb_only: true
+warmup_frames: 16
+timeout_ms: 3000
+max_color_depth_skew_s: 0.02
+optical_frame: gemini336_top_color_optical_frame
