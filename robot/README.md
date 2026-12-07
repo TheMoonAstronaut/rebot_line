@@ -107,7 +107,9 @@ YOLO_OFFLINE=true robot/.venv/bin/python -m rebot_line_robot.perception.top_scen
 
 `configs/cameras/gemini305_calibration.yaml` 是当前室内照明下的桌面 ArUco 标定采图配置：1280×800、YUYV、5 fps，锁定曝光117、增益16、白平衡4600、锐度50（均为 SDK 原始参数单位）。该配置为提高黑白标记识别牺牲了场景亮度；不把它称为所有场景下的最佳画质。`color_controls` 会在取流打开后应用，在关闭或失败时恢复原设置；无读写支持或数值不合法会拒绝，不写入一半设置后继续。手动曝光/增益与白平衡必须显式关闭对应自动模式。更换照明后重新对照。
 
-2026-11-27 80 mm、ID0–5 的板在此配置的独立20帧中均完整识别。相对于同分辨率/同帧率的自动控制对照，所选黑白边缘10–90%过渡宽度中位数从约1.22降到1.08像素；仅代表本次采样约12%的边缘指标改善，不能解释为整图多了12%分辨率或泛化成功率。当前 SDK 未开放该设备的 focus 读写控制。设备最高标称彩色分辨率为1280×800；USB3主要增加带宽和帧率余量，不能提供4K空间分辨率。依据见 [官方规格](https://www.orbbec.com/gemini-305/)，本次实测和限制见 [画质与新板复测](../work/top-aruco80-test.P3izzW4D/validation.md)。
+2026-11-27 使用 80 mm、ID0–5 桌面标定板，在此配置的独立 20 帧中均完整识别。打印时选择 A4 实际大小（100%），确认最外侧黑方块边长 80 mm。[桌面标定板 PDF](docs/calibration/top-aruco-a4-80mm.pdf)
+
+相对于同分辨率和帧率的自动控制对照，所选黑白边缘的 10–90% 过渡宽度中位数从约 1.22 降到 1.08 像素。现场 SDK 未开放该设备的 focus 读写控制。设备最高标称彩色分辨率为 1280×800。[官方规格](https://www.orbbec.com/gemini-305/) · [本机画质复测记录](../work/top-aruco80-test.P3izzW4D/validation.md)
 
 ### 顶部只输出 X 的观察接口
 
@@ -125,7 +127,19 @@ YOLO_OFFLINE=true robot/.venv/bin/python -m rebot_line_robot.perception.top_scen
 
 当前候选以桌面板中心为X原点，通过可见滑台平行边确定+X向右，`commissioned: false`。`static_visual_roi` 基座模式仅可在滑台停放时使用。用户说明控制端可以提供移动数据、目前XIAO尚未接入，因此**后续优先接入控制端位置/位移，不要求再贴基座标记**。接入时只需一次对应相机X与控制端X的零点、正方向和单位，并配对时间。当前未发现XIAO串口，软件尚未接收实时滑台位置；现有C3协议4源码中的 `AXIS.pos` 为带原点偏移的STEP累计脉冲位置，屏幕按37.5/3200 mm/pulse换算，不是编码器实际位置。后续按真实接入的数据源标注脉冲估算或驱动反馈，不将二者混淆。
 
-可选复核方案 `aruco_marker` 同一RGB帧识别已知边长的基座标记。已准备 [80 mm ID10 基座标记](../output/pdf/rebot-base-marker-id10-80mm.pdf)，与桌面ID0–5区分，当前无需打印。若以后选择标记方案，只量标记中心到底座中心沿X的偏移，字段 `base_center_x_minus_marker_center_x_m` 必须是实测有限值；[设置模板](../work/top-x-validation.8GNLFruq/x-profile-marker-setup-template.json) 的该值为null，填好前会拒绝加载。标记丢失、重复ID或位姿不可信时不回填历史X，也不退回静态ROI。
+可选的 `aruco_marker` 模式在同一帧 RGB 图像中读取随基座移动的标记。选择此模式时，以 A4 实际大小（100%）打印并测量黑方块边长，以下述字段替换已标定 X 配置中的 `base_reference`，保留当前站点的相机内参、台面映射和轴向。将示例中的 `null` 替换为实测的 `X_基座中心 − X_标记中心`，单位为米。标记丢失、重复 ID 或位姿异常时，基座 X 返回空值。[ID10 基座标记 PDF](docs/calibration/rebot-base-marker-id10-80mm.pdf)
+
+```json
+{
+  "base_reference": {
+    "mode": "aruco_marker",
+    "dictionary": "DICT_4X4_50",
+    "marker_id": 10,
+    "marker_length_m": 0.08,
+    "base_center_x_minus_marker_center_x_m": null
+  }
+}
+```
 
 用户已安排后续在滑台0点的同一X位置放置固定标定板，以板中心建立视觉X零点，再接控制端位移作为基座X变化；固定安装X偏移一次计入。该固定0点板与可选的随基座移动标记是两种用途。当前0点板尚未放置、控制端尚未连接，不把现有候选板中心原点当作已完成滑台零点对齐。当前视觉工作集中在人员X与桌面白区X，不追加整条传送机构的定位标定流程。
 
