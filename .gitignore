@@ -29,4 +29,4 @@ venv/
 .DS_Store
 *~
 core
-core.*
+core.[0-9]*
